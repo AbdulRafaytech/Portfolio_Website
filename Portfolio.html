@@ -1,0 +1,1064 @@
+Here is the updated portfolio code. I have added the **RTech HR** project with its live and GitHub links, and I also updated the **RTech Store** project to include its GitHub repository link alongside the Live Demo button.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdul Rafay | Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #050505;
+            --card-bg: #0f0f0f;
+            --text-color: #e0e0e0;
+            --text-secondary: #a0a0a0;
+            --primary-color: #00f3ff;
+            --primary-glow: rgba(0, 243, 255, 0.4);
+            --border-color: #1a1a1a;
+            --gradient-text: linear-gradient(90deg, #fff, #a0a0a0);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-color);
+        }
+
+        /* Navbar */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #fff;
+            background: none;
+            border: none;
+        }
+
+        /* Hero Section */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 5% 20px; 
+            position: relative;
+        }
+
+        .hero-bg-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--primary-glow) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            opacity: 0.15;
+        }
+
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            white-space: nowrap;
+        }
+
+        .hero-text .role {
+            display: block;
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .hero-text p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            max-width: 500px;
+            font-weight: 500;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 1.8rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: #000;
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 25px var(--primary-glow);
+        }
+
+        .btn-outline {
+            border: 1px solid var(--text-secondary);
+            color: var(--text-color);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            background: rgba(0, 243, 255, 0.05);
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+        }
+
+        .image-wrapper {
+            position: relative;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            border: 2px solid var(--primary-color);
+            box-shadow: 0 0 30px var(--primary-glow);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+            object-position: center top; 
+            image-rendering: -webkit-optimize-contrast; 
+        }
+
+        /* Section Styles */
+        section {
+            padding: 60px 5%; 
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: #fff;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--primary-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* About */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .about-text p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text strong {
+            color: var(--text-color);
+            font-weight: 600;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .info-item {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .info-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+        }
+
+        .info-item h4 {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-item p {
+            color: var(--text-color);
+            font-size: 0.95rem;
+        }
+
+        /* Experience */
+        .timeline {
+            position: relative;
+            margin-left: 20px;
+            border-left: 2px solid var(--border-color);
+        }
+
+        .timeline-item {
+            margin-bottom: 2.5rem;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -9px;
+            top: 5px;
+            width: 16px;
+            height: 16px;
+            background: var(--bg-color);
+            border: 3px solid var(--primary-color);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        .timeline-date {
+            font-size: 0.85rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-title {
+            font-size: 1.2rem;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .timeline-company {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            font-style: italic;
+        }
+
+        .timeline-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .project-title {
+            font-size: 1.3rem;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .project-link {
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .project-link:hover {
+            color: var(--primary-color);
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 1rem 0;
+        }
+
+        .tech-tag {
+            background: rgba(0, 243, 255, 0.1);
+            color: var(--primary-color);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .project-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Skills */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .skill-category h3 {
+            color: #fff;
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-item {
+            background: #1a1a1a;
+            padding: 8px 16px;
+            border-radius: 8px;
+            color: var(--text-color);
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .skill-item:hover {
+            background: var(--primary-color);
+            color: #000;
+        }
+
+        /* Certifications */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .sub-section-title {
+            color: var(--text-color);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--primary-color);
+            padding-left: 1rem;
+        }
+
+        .cert-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .cert-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .cert-icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .cert-card h4 {
+            color: #fff;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+        
+        .cert-card .issuer {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .cert-card a {
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            text-decoration: none;
+            font-weight: 600;
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        
+        .cert-card a:hover {
+            background: rgba(0, 243, 255, 0.1);
+            border-color: var(--primary-color);
+        }
+
+        /* Contact */
+        #contact {
+            text-align: center;
+            background: #0a0a0a;
+            padding: 80px 5%;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+        }
+
+        .contact-item:hover {
+            color: var(--primary-color);
+        }
+
+        footer {
+            padding: 2rem 5%;
+            text-align: center;
+            color: var(--text-secondary);
+            background: #000;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: #000;
+                flex-direction: column;
+                padding: 2rem 0;
+                gap: 1.5rem;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2.2rem;
+                white-space: normal;
+            }
+
+            .cta-buttons {
+                justify-content: center;
+            }
+
+            .hero-text p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .image-wrapper {
+                width: 240px;
+                height: 240px;
+                order: -1;
+                margin-bottom: 2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <nav>
+            <a href="#hero" class="logo">Abdul<span>Rafay</span></a>
+            <ul class="nav-links" id="navMenu">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#certifications">Certs</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="hero-bg-glow"></div>
+        <div class="hero-container">
+            <div class="hero-text">
+                <h1>Hi, I'm Abdul Rafay</h1>
+                <span class="role">CS Student · Aspiring Full-Stack Developer</span>
+                <p>Backend & AI Assisted Workflows</p>
+                <div class="cta-buttons">
+                    <a href="https://github.com/AbdulRafaytech" target="_blank" class="btn btn-primary">
+                        <i class="fab fa-github"></i> View GitHub
+                    </a>
+                    <a href="https://www.linkedin.com/in/abdulrafaytech" target="_blank" class="btn btn-outline">
+                        <i class="fab fa-linkedin"></i> Connect
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="image-wrapper">
+                    <img src="https://z-cdn-media.chatglm.cn/files/a5a980b5-f29c-4e49-b500-6187d541a41f.png?auth_key=1887874303-7f1e60fa57884bba87a387b98f33e2ea-0-ca6356d4847f5ca5dd71fe490a1e3d88" alt="Abdul Rafay Profile Picture">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>Computer Science undergraduate with hands-on experience in Java OOP, Python automation, and JavaScript-based web development. Currently building <strong>backend development</strong> skills with Node.js and modern web technologies through practical <strong>AI-assisted development workflows</strong>.</p>
+                <p>Strong interest in APIs, databases, scalable systems, and problem solving. Actively contributing to internship-level projects while pursuing a long-term goal in Full-Stack and Backend Engineering.</p>
+            </div>
+            <div class="info-grid">
+                <div class="info-item">
+                    <h4><i class="fas fa-graduation-cap"></i> Education</h4>
+                    <p>BS Computer Science</p>
+                    <p>NUML, Lahore (2024 – 2028)</p>
+                </div>
+                <div class="info-item">
+                    <h4><i class="fas fa-star"></i> CGPA</h4>
+                    <p>3.38 / 4.00</p>
+                </div>
+                <div class="info-item">
+                    <h4><i class="fas fa-map-marker-alt"></i> Location</h4>
+                    <p>Lahore, Pakistan</p>
+                </div>
+                <div class="info-item">
+                    <h4><i class="fas fa-phone"></i> Phone</h4>
+                    <p>+92 307 5468990</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <h2 class="section-title">Experience</h2>
+        <div class="timeline">
+            <!-- FlyRank AI -->
+            <div class="timeline-item">
+                <div class="timeline-date">Aug 2026 – Sep 2026</div>
+                <div class="timeline-title">Backend AI Engineering Intern</div>
+                <div class="timeline-company">FlyRank AI · Remote</div>
+                <p class="timeline-desc">Currently interning at FlyRank AI focusing on backend/AI engineering, AI workflows, Python, and practical backend-oriented development.</p>
+            </div>
+
+            <!-- CodeAlpha Backend -->
+            <div class="timeline-item">
+                <div class="timeline-date">Aug 2026 – Sep 2026</div>
+                <div class="timeline-title">Back End Developer Intern</div>
+                <div class="timeline-company">CodeAlpha · Remote</div>
+                <p class="timeline-desc">Selected for a hands-on Backend Development Internship focused on server-side development, RESTful APIs, backend frameworks, databases, and practical project development using technologies such as Node.js, Express.js, Flask, and Django.</p>
+            </div>
+
+            <!-- CodeAlpha Frontend -->
+            <div class="timeline-item">
+                <div class="timeline-date">Aug 2026 – Sep 2026</div>
+                <div class="timeline-title">Frontend Developer Intern</div>
+                <div class="timeline-company">CodeAlpha · Remote</div>
+                <p class="timeline-desc">Working on frontend development tasks involving HTML, CSS, JavaScript, responsive user interfaces, Git/GitHub, and practical project implementation.</p>
+            </div>
+
+            <!-- InternGrow -->
+            <div class="timeline-item">
+                <div class="timeline-date">Aug 2026 – Oct 2026</div>
+                <div class="timeline-title">Frontend Developer Intern</div>
+                <div class="timeline-company">InternGrow · Remote</div>
+                <p class="timeline-desc">Practical frontend development using HTML, CSS, JavaScript, responsive UI development, DOM manipulation, and Git/GitHub.</p>
+            </div>
+
+            <!-- HexSoftwares -->
+            <div class="timeline-item">
+                <div class="timeline-date">Aug 2026 – Sep 2026</div>
+                <div class="timeline-title">Web Development Intern</div>
+                <div class="timeline-company">HexSoftwares · Remote</div>
+                <p class="timeline-desc">Professional web development internship focused on practical project-based learning and modern web technologies.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h2 class="section-title">Projects</h2>
+        <div class="projects-grid">
+            
+            <!-- Project 1 -->
+            <div class="project-card">
+                <div class="project-content">
+                    <div class="project-header">
+                        <h3 class="project-title">B2B Courier Dispatch System</h3>
+                        <a href="https://github.com/AbdulRafaytech/courier-dispatch-fleet-settlement" target="_blank" class="project-link"><i class="fab fa-github"></i></a>
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-tag">Java</span>
+                        <span class="tech-tag">JavaFX</span>
+                        <span class="tech-tag">SQLite</span>
+                        <span class="tech-tag">Maven</span>
+                    </div>
+                    <p class="project-desc">Built a Java-based fleet dispatch system automating COD settlement and delivery tracking, packaged as a standalone Windows application.</p>
+                    <a href="https://github.com/AbdulRafaytech/courier-dispatch-fleet-settlement" target="_blank" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.85rem;">View Repository</a>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="project-card">
+                <div class="project-content">
+                    <div class="project-header">
+                        <h3 class="project-title">AI Smart Parking System</h3>
+                        <a href="https://github.com/AbdulRafaytech/AI-Powered-Smart-Parking-Management-System/tree/main/AI-Powered%20Smart%20Parking%20Management%20System" target="_blank" class="project-link"><i class="fab fa-github"></i></a>
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">OpenCV</span>
+                        <span class="tech-tag">EasyOCR</span>
+                        <span class="tech-tag">Streamlit</span>
+                    </div>
+                    <p class="project-desc">Developed a 7-module AI system featuring license plate recognition, automated billing, dynamic pricing, and real-time security monitoring.</p>
+                    <a href="https://github.com/AbdulRafaytech/AI-Powered-Smart-Parking-Management-System/tree/main/AI-Powered%20Smart%20Parking%20Management%20System" target="_blank" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.85rem;">View Repository</a>
+                </div>
+            </div>
+
+            <!-- Project 3: SaaS Auth -->
+            <div class="project-card">
+                <div class="project-content">
+                    <div class="project-header">
+                        <h3 class="project-title">SaaS Authentication Module</h3>
+                        <a href="https://github.com/AbdulRafaytech/InternGrow_RTechAuthenticationSystem" target="_blank" class="project-link"><i class="fab fa-github"></i></a>
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-tag">React</span>
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">Vercel</span>
+                    </div>
+                    <p class="project-desc">Complete authentication UI built during the InternGrow internship, featuring login, registration, OTP verification, protected routes, session timeout, and password strength validation.</p>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <a href="https://intern-grow-r-tech-authentication-s.vercel.app/" target="_blank" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">Live Demo</a>
+                        <a href="https://github.com/AbdulRafaytech/InternGrow_RTechAuthenticationSystem" target="_blank" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.85rem;">GitHub</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 4: RTech Store -->
+            <div class="project-card">
+                <div class="project-content">
+                    <div class="project-header">
+                        <h3 class="project-title">RTech Store</h3>
+                        <a href="https://github.com/AbdulRafaytech/CodeAlpha_ImageGallery" target="_blank" class="project-link"><i class="fab fa-github"></i></a>
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-tag">React</span>
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">Vercel</span>
+                    </div>
+                    <p class="project-desc">A modern e-commerce web application featuring product listings, cart functionality, and a responsive user interface.</p>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <a href="https://rtech-store-lovat.vercel.app/" target="_blank" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">Live Demo</a>
+                        <a href="https://github.com/AbdulRafaytech/CodeAlpha_ImageGallery" target="_blank" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.85rem;">GitHub</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 5: RTech HR -->
+            <div class="project-card">
+                <div class="project-content">
+                    <div class="project-header">
+                        <h3 class="project-title">RTech HR</h3>
+                        <a href="https://github.com/AbdulRafaytech/InternGrow_RTechHR_Dashboard" target="_blank" class="project-link"><i class="fab fa-github"></i></a>
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-tag">React</span>
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">Vercel</span>
+                    </div>
+                    <p class="project-desc">A comprehensive HR dashboard providing a snapshot of the workforce. Features include employee management, department tracking, and attendance overview.</p>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <a href="https://intern-grow-r-tech-hr-dashboard.vercel.app/" target="_blank" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">Live Demo</a>
+                        <a href="https://github.com/AbdulRafaytech/InternGrow_RTechHR_Dashboard" target="_blank" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.85rem;">GitHub</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-container">
+            <div class="skill-category">
+                <h3><i class="fas fa-code"></i> Languages</h3>
+                <div class="skill-list">
+                    <span class="skill-item">JavaScript (ES6+)</span>
+                    <span class="skill-item">Java</span>
+                    <span class="skill-item">Python</span>
+                    <span class="skill-item">C++</span>
+                    <span class="skill-item">SQL</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3><i class="fas fa-laptop-code"></i> Frontend</h3>
+                <div class="skill-list">
+                    <span class="skill-item">HTML5</span>
+                    <span class="skill-item">CSS3</span>
+                    <span class="skill-item">Bootstrap</span>
+                    <span class="skill-item">Responsive Design</span>
+                    <span class="skill-item">React</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3><i class="fas fa-server"></i> Backend & Database</h3>
+                <div class="skill-list">
+                    <span class="skill-item">Node.js</span>
+                    <span class="skill-item">Express.js</span>
+                    <span class="skill-item">REST APIs</span>
+                    <span class="skill-item">MongoDB</span>
+                    <span class="skill-item">MySQL</span>
+                    <span class="skill-item">SQLite</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3><i class="fas fa-tools"></i> Tools & Concepts</h3>
+                <div class="skill-list">
+                    <span class="skill-item">Git / GitHub</span>
+                    <span class="skill-item">OOP</span>
+                    <span class="skill-item">DSA</span>
+                    <span class="skill-item">IntelliJ IDEA</span>
+                    <span class="skill-item">Maven</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications">
+        <h2 class="section-title">Certifications & Training</h2>
+        
+        <!-- Group 1: Official Certifications -->
+        <h3 class="sub-section-title">Industry Certifications</h3>
+        <div class="cert-grid">
+            <div class="cert-card">
+                <div class="cert-icon"><i class="fas fa-brain"></i></div>
+                <h4>AI Fluency: Framework & Foundations</h4>
+                <p class="issuer">Anthropic Academy · Aug 2026</p>
+                <a href="https://verify.skilljar.com/c/329zr4pnkgwt" target="_blank">View Credential</a>
+            </div>
+
+            <div class="cert-card">
+                <div class="cert-icon"><i class="fab fa-js"></i></div>
+                <h4>JavaScript for Beginners</h4>
+                <p class="issuer">Simplilearn · Aug 2026</p>
+                <a href="https://www.simplilearn.com/skillup-certificate-landing?token=eyJjb3Vyc2VfaWQiOiIxNzI0IiwiY2VydGlmaWNhdGVfdXJsIjoiaHR0cHM6XC9cL2NlcnRpZmljYXRlcy5zaW1wbGljZG4ubmV0XC9zaGFyZVwvMTA2MjkzMzJfMTA5NTE1MDZfMTc4NzI4NDM3ODQzNS5wbmciLCJ1c2VybmFtZSI6IkFiZHVsIFJhZmF5In0%3D&utm_source=shared-certificate&utm_medium=lms&utm_campaign=shared-certificate-promotion&referrer=https%3A%2F%2Flms.simplilearn.com%2Fcourses%2F4212%2FJavaScript-for-Beginners%2Fcertificate%2Fdownload-skillup&%24web_only=true&_branch_match_id=1589302803262922015&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXL87MLcjJ1EssKNDLyczL1k%2FVjwpPsnAN8zf1MU2yrytKTUstKsrMS49PKsovL04tsvUBqkpN8cwDAGEoGOxBAAAA" target="_blank">View Credential</a>
+            </div>
+
+            <div class="cert-card">
+                <div class="cert-icon"><i class="fab fa-react"></i></div>
+                <h4>React JS</h4>
+                <p class="issuer">Simplilearn · Aug 2026</p>
+                <a href="https://simpli-web.app.link/e/9hRmR5D5O5b" target="_blank">View Credential</a>
+            </div>
+
+            <div class="cert-card">
+                <div class="cert-icon"><i class="fas fa-code"></i></div>
+                <h4>Introduction to Front End Development</h4>
+                <p class="issuer">Simplilearn · Aug 2026</p>
+                <a href="https://www.simplilearn.com/skillup-certificate-landing?token=eyJjb3Vyc2VfaWQiOiIxOTMzIiwiY2VydGlmaWNhdGVfdXJsIjoiaHR0cHM6XC9cL2NlcnRpZmljYXRlcy5zaW1wbGljZG4ubmV0XC9zaGFyZVwvMTA2MTkzMzZfMTA5NTE1MDZfMTc4NzA5ODIzNjI2Ny5wbmciLCJ1c2VybmFtZSI6IkFiZHVsIFJhZmF5In0%3D&utm_source=shared-certificate&utm_medium=lms&utm_campaign=shared-certificate-promotion&referrer=https%3A%2F%2Flms.simplilearn.com%2Fcourses%2F4511%2FIntroduction%2520to%2520Front%2520End%2520Development%2Fcertificate%2Fdownload-skillup&%24web_only=true&_branch_match_id=1589302803262922015&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXL87MLcjJ1EssKNDLyczL1k%2FVr4rwCDQKNrQINU2yrytKTUstKsrMS49PKsovL04tsvUBqkpN8cwDAGonWehBAAAA" target="_blank">View Credential</a>
+            </div>
+
+            <div class="cert-card">
+                <div class="cert-icon"><i class="fab fa-java"></i></div>
+                <h4>OOPS in JAVA</h4>
+                <p class="issuer">Simplilearn · Aug 2026</p>
+                <a href="https://simpli-web.app.link/e/cw4Vd4axO5b" target="_blank">View Credential</a>
+            </div>
+
+            <div class="cert-card">
+                <div class="cert-icon"><i class="fas fa-cube"></i></div>
+                <h4>Apache Maven Course</h4>
+                <p class="issuer">Simplilearn · Aug 2026</p>
+                <a href="https://simpli-web.app.link/e/9hRmR5D5O5b" target="_blank">View Credential</a>
+            </div>
+
+            <div class="cert-card">
+                <div class="cert-icon"><i class="fas fa-magic"></i></div>
+                <h4>Introduction to Generative AI</h4>
+                <p class="issuer">Simplilearn · Aug 2026</p>
+                <a href="https://simpli-web.app.link/e/0QVeDHZmX5b" target="_blank">View Credential</a>
+            </div>
+        </div>
+
+        <!-- Group 2: Internship & Training Badges -->
+        <h3 class="sub-section-title">Internship & Training Badges</h3>
+        <div class="cert-grid">
+            <div class="cert-card">
+                <div class="cert-icon"><i class="fas fa-robot"></i></div>
+                <h4>FlyRank AI</h4>
+                <p class="issuer">Backend AI Engineering</p>
+                <a href="https://www.linkedin.com/in/abdulrafaytech" target="_blank">View Credential</a>
+            </div>
+            
+            <div class="cert-card">
+                <div class="cert-icon"><i class="fas fa-project-diagram"></i></div>
+                <h4>CodeAlpha</h4>
+                <p class="issuer">Back-End & Front-End Development</p>
+                <a href="https://www.linkedin.com/in/abdulrafaytech" target="_blank">View Credential</a>
+            </div>
+            
+            <div class="cert-card">
+                <div class="cert-icon"><i class="fab fa-html5"></i></div>
+                <h4>InternGrow</h4>
+                <p class="issuer">Frontend Development</p>
+                <a href="https://www.linkedin.com/in/abdulrafaytech" target="_blank">View Credential</a>
+            </div>
+            
+            <div class="cert-card">
+                <div class="cert-icon"><i class="fas fa-globe"></i></div>
+                <h4>HexSoftwares</h4>
+                <p class="issuer">Web Development</p>
+                <a href="https://www.linkedin.com/in/abdulrafaytech" target="_blank">View Credential</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto 2rem;">I'm actively looking for opportunities and open to work. Feel free to reach out to me!</p>
+        <div class="contact-info">
+            <a href="mailto:rafaymughal1167@gmail.com" class="contact-item">
+                <i class="fas fa-envelope"></i> rafaymughal1167@gmail.com
+            </a>
+            <a href="tel:+923075468990" class="contact-item">
+                <i class="fas fa-phone"></i> +92 307 5468990
+            </a>
+            <a href="https://www.linkedin.com/in/abdulrafaytech" target="_blank" class="contact-item">
+                <i class="fab fa-linkedin"></i> LinkedIn
+            </a>
+            <a href="https://github.com/AbdulRafaytech" target="_blank" class="contact-item">
+                <i class="fab fa-github"></i> GitHub
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Abdul Rafay. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const navMenu = document.getElementById('navMenu');
+        
+        menuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            const icon = menuBtn.querySelector('i');
+            if(navMenu.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Close menu when link is clicked
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                menuBtn.querySelector('i').classList.remove('fa-times');
+                menuBtn.querySelector('i').classList.add('fa-bars');
+            });
+        });
+    </script>
+</body>
+</html>
+```
